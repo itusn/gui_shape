@@ -1,3 +1,6 @@
+## 1.0.6
+- Added a function to convert a 2-dimensional color array into a GuiBitmapData (from which an Image can be obtained).
+
 ## 1.0.5
 - Added getColor and setColor for 24-bit or 32-bit bitmap in GuiBitmapData.
 
@@ -29,4 +32,4 @@ Initial release contains:
     - 2-dimensional (2D) gradient
 - Image
     - Bitmap file-format generator
-
+    

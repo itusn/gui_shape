@@ -125,10 +125,10 @@ class GuiBitmapBuffer {
         ((height - row - 1) * _bytesPerRow) +
         ((bitsPerPixel * column) ~/ 8);
     if (bitsPerPixel == bitsPerPixelArgb) {
-      clr = new Color.fromARGB(_imageData[offset + 3], _imageData[offset + 2],
+      clr = Color.fromARGB(_imageData[offset + 3], _imageData[offset + 2],
           _imageData[offset + 1], _imageData[offset]);
     } else if (bitsPerPixel == bitsPerPixelRgb) {
-      clr = new Color.fromARGB(255, _imageData[offset + 2],
+      clr = Color.fromARGB(255, _imageData[offset + 2],
           _imageData[offset + 1], _imageData[offset]);
     }
     return clr;
@@ -155,4 +155,26 @@ class GuiBitmapBuffer {
   Image toImage() {
     return Image.memory(_imageData);
   }
+
+  /// Convert a 2-dimensional color array into a bitmap.  A 2-dimensional [colorGrid] contains rows of colors.
+  /// The first row is colorgrid[0], second row is colorgrid[1], etc.
+  /// Each row contains 32-bit color represented by red, greed, blue, and alpha.
+  static GuiBitmapBuffer fromColorArray(List<List<Color>> colorGrid) {
+    int height = colorGrid.length;
+    int width = 0;
+    for (int y = 0; y < height; y++) {
+      List<Color> row = colorGrid[y];
+      if (row.length > width) width = row.length;
+    }
+    GuiBitmapBuffer bitmap = GuiBitmapBuffer(width: width, height: height, bitsPerPixel: bitsPerPixelArgb);
+    for (int y = 0; y < height; y++) {
+      List<Color> row = colorGrid[y];
+      for (int x = 0; x < row.length; x++) {
+        bitmap.setColor(x,y,row[x]);
+      }
+    }
+    return bitmap;
+  }
+
+
 }
