@@ -24,6 +24,7 @@ class GuiShapeCustom implements IGuiShape {
   /// Structure to hold user-defined custom points
   late final GeoCustomPoints _custom;
 
+  /// Constructor for [GuiShapeCustom]
   GuiShapeCustom(
       {required this.points,
       required this.rotate,

@@ -3,6 +3,7 @@ import '../shape/i_gui_shape.dart';
 
 /// Creates an outlined border defined by provided shape.
 class GuiShapeBorder extends OutlinedBorder {
+  /// Shape of border
   final IGuiShape shape;
 
   /// Constructs an outlined border with [shape] and border [side] properties.
@@ -13,15 +14,17 @@ class GuiShapeBorder extends OutlinedBorder {
     BorderSide side = BorderSide.none,
   }) : super(side: side);
 
+  /// Dimensions of [GuiShapeBorder]
   @override
   EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
 
-  // Retrieve the path for the shape
+  /// Retrieve the path for the shape
   Path _getPath(Rect rect) {
     return shape.getPath(size: rect.size).shift(Offset(
         rect.center.dx - rect.width / 2, rect.center.dy - rect.height / 2));
   }
 
+  /// Linearly interpolate from other shape to this shape
   @override
   ShapeBorder? lerpFrom(ShapeBorder? a, double t) {
     if (a is GuiShapeBorder) {
@@ -34,6 +37,7 @@ class GuiShapeBorder extends OutlinedBorder {
     }
   }
 
+  /// Linearly interpolate from this shape to other shape
   @override
   ShapeBorder? lerpTo(ShapeBorder? b, double t) {
     if (b is GuiShapeBorder) {
@@ -46,6 +50,7 @@ class GuiShapeBorder extends OutlinedBorder {
     }
   }
 
+  /// Paint border
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     switch (side.style) {
@@ -58,21 +63,25 @@ class GuiShapeBorder extends OutlinedBorder {
     }
   }
 
+  /// Get inner path
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
     return _getPath(rect);
   }
 
+  /// Get outer path
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
     return _getPath(rect);
   }
 
+  /// Scale shape
   @override
   ShapeBorder scale(double t) {
     return GuiShapeBorder(shape: shape, side: side.scale(t));
   }
 
+  /// Copy shape
   @override
   OutlinedBorder copyWith({BorderSide? side}) {
     return GuiShapeBorder(shape: shape, side: side ?? this.side);

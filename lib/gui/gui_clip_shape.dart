@@ -5,8 +5,13 @@ import 'gui_shadow.dart';
 /// A stateless widget for clipping a shape (implementing [IGuiShape] interface) around a [child] widget.
 /// An array of shadows may be defined to create impression of elevation (aka floating effect).
 class GuiClipShape extends StatelessWidget {
+  /// Child widget
   final Widget? child;
+
+  /// Shape of clip region
   final IGuiShape shape;
+
+  /// List of shadows
   final List<GuiShadow>? shadows;
 
   /// Create a clip with a specified shape (ie. [GuiCustomShape], [GuiShapePolygon], [GuiShapeStar], ...)
@@ -32,16 +37,19 @@ class GuiClipShape extends StatelessWidget {
 
 /// Provides a polygon shaped clip path.
 class GuiShapeClipper extends CustomClipper<Path> {
+  /// Shape of clipper
   final IGuiShape shape;
 
   /// Create a polygon clipper with the provided specs.
   GuiShapeClipper(this.shape);
 
+  /// Return path for clipper within [size] dimensions
   @override
   Path getClip(Size size) {
     return shape.getPath(size: size);
   }
 
+  /// Should reclip always returns true
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) {
     return true;
@@ -50,12 +58,16 @@ class GuiShapeClipper extends CustomClipper<Path> {
 
 /// A polygon shaped shadow
 class GuiShapeShadowPainter extends CustomPainter {
+  /// Shape of shadow painter
   final IGuiShape shape;
+
+  /// List of shadows
   final List<GuiShadow>? boxShadows;
 
   /// Creates a polygon shaped shadow
   GuiShapeShadowPainter(this.shape, this.boxShadows);
 
+  /// Paint shadows
   @override
   void paint(Canvas canvas, Size size) {
     if (boxShadows != null) {
@@ -66,6 +78,7 @@ class GuiShapeShadowPainter extends CustomPainter {
     }
   }
 
+  /// Should repaint always returns true
   @override
   bool shouldRepaint(CustomPainter oldDelegate) {
     return true;

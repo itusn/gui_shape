@@ -128,8 +128,8 @@ class GuiBitmapBuffer {
       clr = Color.fromARGB(_imageData[offset + 3], _imageData[offset + 2],
           _imageData[offset + 1], _imageData[offset]);
     } else if (bitsPerPixel == bitsPerPixelRgb) {
-      clr = Color.fromARGB(255, _imageData[offset + 2],
-          _imageData[offset + 1], _imageData[offset]);
+      clr = Color.fromARGB(255, _imageData[offset + 2], _imageData[offset + 1],
+          _imageData[offset]);
     }
     return clr;
   }
@@ -140,14 +140,14 @@ class GuiBitmapBuffer {
         ((height - row - 1) * _bytesPerRow) +
         ((bitsPerPixel * column) ~/ 8);
     if (bitsPerPixel == bitsPerPixelArgb) {
-      _imageData[offset + 3] = color.alpha;
-      _imageData[offset + 2] = color.red;
-      _imageData[offset + 1] = color.green;
-      _imageData[offset] = color.blue;
+      _imageData[offset + 3] = (color.a * 255.0).round().clamp(0, 255);
+      _imageData[offset + 2] = (color.r * 255.0).round().clamp(0, 255);
+      _imageData[offset + 1] = (color.g * 255.0).round().clamp(0, 255);
+      _imageData[offset] = (color.b * 255.0).round().clamp(0, 255);
     } else if (bitsPerPixel == bitsPerPixelRgb) {
-      _imageData[offset + 2] = color.red;
-      _imageData[offset + 1] = color.green;
-      _imageData[offset] = color.blue;
+      _imageData[offset + 2] = (color.r * 255.0).round().clamp(0, 255);
+      _imageData[offset + 1] = (color.g * 255.0).round().clamp(0, 255);
+      _imageData[offset] = (color.b * 255.0).round().clamp(0, 255);
     }
   }
 
@@ -166,15 +166,14 @@ class GuiBitmapBuffer {
       List<Color> row = colorGrid[y];
       if (row.length > width) width = row.length;
     }
-    GuiBitmapBuffer bitmap = GuiBitmapBuffer(width: width, height: height, bitsPerPixel: bitsPerPixelArgb);
+    GuiBitmapBuffer bitmap = GuiBitmapBuffer(
+        width: width, height: height, bitsPerPixel: bitsPerPixelArgb);
     for (int y = 0; y < height; y++) {
       List<Color> row = colorGrid[y];
       for (int x = 0; x < row.length; x++) {
-        bitmap.setColor(x,y,row[x]);
+        bitmap.setColor(x, y, row[x]);
       }
     }
     return bitmap;
   }
-
-
 }

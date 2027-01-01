@@ -5,10 +5,10 @@ import 'geo_common.dart';
 /// The [GeoUtility] class is used for performing various transformations on coordinates (ie. re-centering, shifting, scaling, etc.).
 class GeoUtility {
   /// Convert a 2-dimensional coordinate to Offset
-  static toOffset(GeoCoordinate2D coord) => Offset(coord.x, coord.y);
+  static Offset toOffset(GeoCoordinate2D coord) => Offset(coord.x, coord.y);
 
   /// Convert a 2-dimensional coordinate array in Offset array
-  static toOffsetList(List<GeoCoordinate2D> coords) =>
+  static List<Offset> toOffsetList(List<GeoCoordinate2D> coords) =>
       coords.map((coord) => Offset(coord.x, coord.y)).toList();
 
   /// Center the coordinates defined in [coords] based on new [center] (or origin).

@@ -4,8 +4,13 @@ import 'gui_bitmap_data.dart';
 
 /// Defines a gradient color with stopping point (generally but not necessarily between 0 and 1.0)
 class GuiGradientColor {
+  /// Color
   Color color;
+
+  /// Stop location
   double stop;
+
+  /// Constructor for [GuiGradientColor]
   GuiGradientColor(this.color, this.stop);
 
   // String representation of a gradient color with it's stopping point (format: color @ stop)
@@ -65,6 +70,7 @@ class GuiNormalizeGradient {
   // Local transparent gradient array (for edge calculations)
   List<GuiGradientColor>? _transGradient;
 
+  /// Constructor for [GuiNormalizeGradient]
   GuiNormalizeGradient(Map<double, List<GuiGradientColor>> colormap) {
     _normalizeColorMap(colormap);
   }
@@ -196,7 +202,9 @@ class GuiNormalizeGradient {
     if (yStop < mapMinStop ||
         yStop > mapMaxStop ||
         xStop < gradientMinStop ||
-        xStop > gradientMaxStop) return outOfRangeColor;
+        xStop > gradientMaxStop) {
+      return outOfRangeColor;
+    }
     // get begin gradient
     int curYStopIdx = 0;
     double begYStop = mapStops[curYStopIdx];
@@ -355,10 +363,10 @@ class GuiNormalizeGradient {
         Color clr =
             GuiNormalizeGradient.getColorInBetween(xStop, begGgc, endGgc);
         // PixelFormat.rgba8888
-        data[offset] = clr.blue;
-        data[offset + 1] = clr.green;
-        data[offset + 2] = clr.red;
-        data[offset + 3] = clr.alpha;
+        data[offset] = (clr.b * 255.0).round().clamp(0, 255);
+        data[offset + 1] = (clr.g * 255.0).round().clamp(0, 255);
+        data[offset + 2] = (clr.r * 255.0).round().clamp(0, 255);
+        data[offset + 3] = (clr.a * 255.0).round().clamp(0, 255);
         // increment offset
         offset += gbmp.bytesPerPixel;
       }
@@ -370,11 +378,13 @@ class GuiNormalizeGradient {
 
 /// A helper class for generating image based on 2-dimensional gradient and [size] dimensions.
 class GuiGradientImage {
+  /// Generate an image from instance of [GuiNormalizeGradient]
   static Image fromNormalizeGradient(GuiNormalizeGradient gradient, Size size) {
     return gradient.createImage(
         size.width.ceil().toInt(), size.height.ceil().toInt());
   }
 
+  /// Generate an image from a raw color map.
   static Image fromRawGradientMap(
       Map<double, List<GuiGradientColor>> colormap, Size size) {
     return GuiNormalizeGradient(colormap)

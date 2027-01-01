@@ -5,6 +5,7 @@ import 'geo_utility.dart';
 
 /// The [GeoCustomPoints] class defines a custom user-defined shape.
 class GeoCustomPoints {
+  /// Points on a custom polygon
   final List<GeoCoordinate2D> points; // points in a custom shape
 
   /// Creates a new instance of [GeoPolygon] with n-sides

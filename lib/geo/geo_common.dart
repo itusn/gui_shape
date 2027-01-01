@@ -262,6 +262,7 @@ class GeoAngle {
     return "(r:$radian, d:$degree)";
   }
 
+  /// hash code
   @override
   int get hashCode => radian.hashCode;
 }
@@ -269,7 +270,10 @@ class GeoAngle {
 /// The [GeoEllipse] class defines an geometric ellipse with horizontal radius [xRadius], and vertical radius [yRadius].
 /// The class may be used to calculate coordinates on the ellipse given an angle in radians or degrees.
 class GeoEllipse {
+  /// Radius on horizontal (x) axis
   final double xRadius;
+
+  /// Radius on vertical (y) axis
   final double yRadius;
 
   /// Creates a new instance of [GeoEllipse] with horizontal radius [xRadius], and vertical radius [yRadius]

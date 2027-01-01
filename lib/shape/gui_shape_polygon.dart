@@ -24,6 +24,7 @@ class GuiShapePolygon implements IGuiShape {
   /// Class that generates coordinates for a polygon
   late final GeoPolygon _polygon;
 
+  /// Constructor for [GuiShapePolygon]
   GuiShapePolygon(
       {required this.sides,
       required this.startAngle,

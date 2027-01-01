@@ -10,10 +10,12 @@ class GeoPolygon {
   final int sides; // number of sides of a polygon
 
   /// Interior and internal angles of an n-sided regular polygon
+  /// Angle between adjacent vertices w/ origin at the center
   late final GeoAngle
-      interiorAngle; // angle between adjacent vertices w/ origin at the center
+      interiorAngle;
+  /// Angle between adjacent sides of a polygon
   late final GeoAngle
-      internalAngle; // angle between adjacent sides of a polygon
+      internalAngle;
 
   /// Creates a new instance of [GeoPolygon] with n-sides
   GeoPolygon(this.sides) : assert(sides >= 3) {

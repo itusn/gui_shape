@@ -37,6 +37,7 @@ class GuiShapePolar implements IGuiShape {
   /// End polar sweep at angle (default: 2pi)
   final double polarEndAngle;
 
+  /// Constructor for [GuiShapePolar]
   GuiShapePolar(
       {required this.formula,
       this.sampling = 64,

@@ -30,6 +30,7 @@ class GuiShapeStar implements IGuiShape {
   /// Class that generates coordinates for a star
   late final GeoStar _shape;
 
+  /// Constructor for [GuiShapeStar]
   GuiShapeStar(
       {required this.sides,
       required this.startAngle,

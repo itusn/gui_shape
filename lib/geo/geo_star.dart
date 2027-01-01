@@ -6,12 +6,17 @@ import 'geo_utility.dart';
 /// The [GeoStar] class defines a star pattern with n-leaves.
 /// The class may be used to calculate coordinates and paths of a polygon.
 class GeoStar {
-  final int sides; // number of sides of a polygon
-  late final GeoAngle
-      interiorAngle; // angle between adjacent vertices w/ origin at the center
-  late final GeoAngle halfInteriorAngle; // half of interior angle
-  late final GeoAngle
-      internalAngle; // angle between adjacent sides of a polygon
+  /// number of sides of a polygon
+  final int sides;
+
+  /// angle between adjacent vertices w/ origin at the center
+  late final GeoAngle interiorAngle;
+
+  /// half of interior angle
+  late final GeoAngle halfInteriorAngle;
+
+  /// angle between adjacent sides of a polygon
+  late final GeoAngle internalAngle;
 
   /// Creates a new instance of [GeoStar] with n-sides
   GeoStar(this.sides) : assert(sides >= 3) {
