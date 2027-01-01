@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'geo_common.dart';
 
 /// The [GeoUtility] class is used for performing various transformations on coordinates (ie. re-centering, shifting, scaling, etc.).

@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [GuiBitmapBuffer] class provides an interface for creating custom 24-bit or 32-bit bitmaps and flutter image.
 /// The structure of a Bitmap Buffer is defined below:

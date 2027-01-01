@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'gui_bitmap_data.dart';
 
 /// Defines a gradient color with stopping point (generally but not necessarily between 0 and 1.0)

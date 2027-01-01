@@ -18,6 +18,8 @@ dependencies:
   flutter:
     sdk: flutter
 
+  material_ui: ^1.14.0
+
   gui_shape:
     # When depending on this package from a real application you should use:
     #   gui_poly_shape: ^x.y.z

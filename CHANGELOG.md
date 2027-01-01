@@ -1,3 +1,6 @@
+## 2.0.0
+- Migrated to Flutter's material_ui
+
 ## 1.0.6
 - Added a function to convert a 2-dimensional color array into a GuiBitmapData (from which an Image can be obtained).
 

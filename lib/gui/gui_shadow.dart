@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Specification of a shadow consisting of [color] and [elevation].
 class GuiShadow {

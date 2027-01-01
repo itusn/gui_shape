@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../shape/i_gui_shape.dart';
 
 /// Creates an outlined border defined by provided shape.
